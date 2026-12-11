@@ -91,7 +91,7 @@ class RetryOptions:
 class MCPServerConfig:
     """Configuration options for the MCP server"""
 
-    type: Literal["sse", "stdio"]
+    type: Literal["sse", "stdio", "streamable-http"]
     """Connection type to MCP server."""
 
     command: str | None = None
@@ -101,7 +101,13 @@ class MCPServerConfig:
     """(For `stdio` type) Command line arguments to pass to the `command`."""
 
     url: str | None = None
-    """(For `websocket` or `sse` type) The URL to connect to the MCP server."""
+    """(For `sse` or `streamable-http` type) The URL to connect to the MCP server."""
+
+    headers: dict[str, str] | None = None
+    """(For `sse` or `streamable-http` type) HTTP headers to send with
+    requests to the MCP server, e.g. ``{"Authorization": "Bearer ..."}``
+    for servers that require authentication.
+    """
 
 
 @dataclass
